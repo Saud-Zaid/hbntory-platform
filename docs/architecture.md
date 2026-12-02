@@ -50,7 +50,7 @@ flowchart TB
 
     Client --> CW
     CW -- "HTTP / REST (POST /query)" --> AI
-    AI -- "MCP Protocol (HTTP / SSE)" --> MCP
+    AI -- "MCP Protocol (Streamable HTTP /mcp)" --> MCP
     MCP -- "HTTP / REST (Read-Only)" --> PAPI
     MCP -- "Controlled Read-Only Queries" --> DB
 ```
@@ -77,7 +77,7 @@ flowchart TB
 2. **Backoffice API ↔ Relational Database:** SQLAlchemy ORM over TCP (PostgreSQL) or local file (SQLite — *to be finalized in Kickoff; PostgreSQL recommended for multi-service Docker access*).
 3. **Backoffice API → External Product API:** Synchronous HTTP GET requests to list available products or validate/display product metadata when managing stock.
 4. **Client Web Interface ↔ AI Query Service:** Stateless HTTP REST (`POST /query`) returning JSON answers.
-5. **AI Query Service ↔ Product & Stock MCP Server:** MCP protocol over **HTTP / SSE** inside the Docker network so both services remain decoupled and independently testable.
+5. **AI Query Service ↔ Product & Stock MCP Server:** MCP protocol over **Streamable HTTP (`/mcp`)** inside the Docker network so both services remain decoupled and independently testable.
 6. **Product & Stock MCP Server → External Product API:** HTTP GET requests with explicit timeouts and structured error handling for 404 and upstream downtime.
 7. **Product & Stock MCP Server → Relational Database:** Controlled **read-only** stock queries exposed as MCP tools (see `docs/decisions.md` Decision 4).
 
@@ -110,7 +110,7 @@ We adopt the suggested repository layout for clear service separation:
 hbntory-platform/
 ├── backoffice/           # Backoffice FastAPI REST backend + SQLAlchemy models + Seed + Backoffice HTML/CSS/JS UI
 ├── ai_service/           # Independent AI Query Service (FastAPI + AI Agent + MCP Client)
-├── product_mcp_server/   # MCP server over HTTP/SSE bridging External Product API + read-only stock tools
+├── product_mcp_server/   # MCP server over Streamable HTTP (/mcp) bridging External Product API + read-only stock tools
 ├── client_web/           # Public Client Web Interface (HTML/CSS/JS — style finalized in Task 6)
 ├── docs/                 # Architecture, decision records, MVP, and test evidence
 ├── docker-compose.yml    # Orchestrates all services + DB + External Product API
