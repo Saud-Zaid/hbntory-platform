@@ -20,7 +20,7 @@ Multi-branch retail inventory management platform combining an authenticated Bac
 hbntory-platform/
 ├── backoffice/           # Backoffice FastAPI REST backend + SQLAlchemy + Backoffice UI
 ├── ai_service/           # Independent AI Query Service (FastAPI + AI Agent + MCP Client)
-├── product_mcp_server/   # MCP server over HTTP/SSE (External Product API + read-only stock tools)
+├── product_mcp_server/   # MCP server over Streamable HTTP (/mcp) (External Product API + read-only stock tools)
 ├── client_web/           # Public Client Web Interface (HTML/CSS/JS)
 ├── docs/                 # Architecture, decisions, MVP, and test evidence
 └── README.md             # Project documentation (full setup instructions added in Task 7)

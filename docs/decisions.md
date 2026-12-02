@@ -23,9 +23,9 @@
 
 ## Decision 3: AI Query Service ↔ MCP Tools Communication
 
-- **Selected Option:** **MCP over HTTP / SSE (independent service container)**
+- **Selected Option:** **MCP over Streamable HTTP** (single `/mcp` endpoint, spec revision 2026-07-28), using the official Python SDK `mcp>=2.3,<3` (`MCPServer` + `mcp.Client`).
 - **Main Benefit:** Keeps `product_mcp_server` as a truly independent service inside Docker Compose, allows manual testing of MCP tools before integrating with the AI agent (Task 4.3), and cleanly decouples the AI Query Service from External Product API details.
-- **Main Trade-off / Limitation:** Introduces a network boundary inside Docker Compose, requiring explicit timeouts, health checks, and clear error handling if the MCP server is temporarily unavailable.
+- **Main Trade-off / Limitation:** Network boundary inside Docker Compose (timeouts, health checks, Host allowlist); most online examples target SDK v1 and must not be copied as-is.
 
 ---
 
@@ -53,7 +53,7 @@
 | Topic | Status | Target Task |
 | :--- | :--- | :--- |
 | **Backend Framework** | **Confirmed: FastAPI** | Tasks 1–3, 5 |
-| **Database Engine** | Recommended: PostgreSQL (Docker); confirm with Ali in Task 1 | Task 1 |
+| **Database Engine** | **Confirmed: PostgreSQL (Docker)** | Task 1 |
 | **Auth & Password Hashing** | Recommended: JWT + `bcrypt`/`Argon2`; confirm with Ali in Task 2 | Task 2 |
 | **LLM Provider & Agent SDK** | To confirm before Task 5 implementation | Task 5 |
 | **Client Web UI Style** | Chat-style vs Search-box (deferred; both work identically over REST) | Task 6 |
