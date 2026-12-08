@@ -38,9 +38,12 @@ with Session(engine) as session:
     else:
         print("Admin account already exists.")
     stock_rows = [
-        ("Riyadh", 1, 5),
-        ("Jeddah", 1, 2),
-        ("Qassim", 2, 8),
+        ("Riyadh", 4, 5),
+        ("Riyadh", 37, 2),
+        ("Jeddah", 3, 2),
+        ("Jeddah", 29, 6),
+        ("Qassim", 13, 8),
+        ("Qassim", 40, 4),
     ]
     for branch_name, product_id, quantity in stock_rows:
         branch = session.scalars(
