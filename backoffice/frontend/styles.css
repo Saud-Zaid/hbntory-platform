@@ -9,47 +9,12 @@ body {
   color: #1a1a1a;
 }
 
-/* Header */
-.logo-only {
-  text-align: center;
-  padding: 50px 0 0;
-}
+/* ===== Shared ===== */
 
-.logo {
-  font-size: 40px;
-  font-weight: 900;
-}
-
-.login-page {
-  display: flex;
-  justify-content: center;
-  margin-top: 0;
-}
-
-/* Card */
 .card {
   background: #fff;
   border: 1px solid #ddd;
   border-radius: 6px;
-}
-
-/* Login */
-.login-page {
-  display: flex;
-  justify-content: center;
-  margin-top: 40px;
-}
-
-.login-card {
-  width: 400px;
-  padding: 30px;
-  display: flex;
-  flex-direction: column;
-}
-
-.login-card h2 {
-  font-size: 32px;
-  margin-bottom: 40px;
 }
 
 label {
@@ -84,6 +49,53 @@ input {
   cursor: default;
 }
 
+.btn-outline {
+  background: #fff;
+  border: 1px solid #222;
+  border-radius: 6px;
+  color: #222;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 16px;
+}
+
+.btn-small {
+  height: auto;
+  margin-top: 0;
+  padding: 8px 18px;
+  font-size: 14px;
+}
+
+/* ===== Login page ===== */
+
+.logo-only {
+  text-align: center;
+  padding: 50px 0 0;
+}
+
+.logo {
+  font-size: 40px;
+  font-weight: 900;
+}
+
+.login-page {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.login-card {
+  width: 400px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-card h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
 .error {
   color: #c62828;
   font-size: 13px;
@@ -97,7 +109,7 @@ input {
 
 .password-container input {
   width: 100%;
-  padding-right: 70px;   
+  padding-right: 70px;
 }
 
 .toggle-password {
@@ -110,4 +122,108 @@ input {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+}
+
+/* ===== Pages after login (header bar) ===== */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  padding: 16px 40px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+  color: #555;
+}
+
+.page {
+  padding: 40px;
+}
+
+.page-title {
+  font-size: 28px;
+}
+
+.page-subtitle {
+  color: #666;
+  font-size: 14px;
+  margin-top: 4px;
+  margin-bottom: 30px;
+}
+
+/* ===== Table card (stock, admin) ===== */
+
+.table-card {
+  padding: 24px;
+}
+
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.table-toolbar input {
+  width: 400px;
+  margin-bottom: 0;
+}
+
+#sort {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  background: #ebebeb;
+  text-align: left;
+  font-size: 13px;
+  color: #444;
+  padding: 14px 20px;
+}
+
+td {
+  padding: 12px 20px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.qty {
+  font-weight: 700;
+}
+
+.qty-zero {
+  color: #999;
+  font-weight: 700;
+}
+
+.actions-col {
+  text-align: right;
+}
+
+.actions-col button {
+  margin-left: 8px;
+}
+
+.table-note {
+  font-size: 12px;
+  color: #888;
+  margin-top: 30px;
 }

@@ -25,16 +25,21 @@ form.addEventListener("submit", async (event) => {
     }
 
     const data = await response.json();
-    localStorage.setItem("token", data.access_token);
-    localStorage.setItem("user", JSON.stringify(data.user));
 
-    // Admin goes to employees page, everyone else to stock page
-    if (data.user.role === "admin") {
+    // Save what the other pages need
+    localStorage.setItem("token", data.access_token);
+    localStorage.setItem("username", username);
+    localStorage.setItem("role", data.role);
+    localStorage.setItem("branch", data.branch_name);
+
+    // Admin → admin page, employee → stock page
+    if (data.role === "admin") {
       window.location.href = "admin.html";
     } else {
       window.location.href = "stock.html";
     }
   } catch (err) {
+    console.error(err);
     errorText.textContent = "Cannot reach the server. Try again.";
   } finally {
     button.disabled = false;
@@ -46,10 +51,10 @@ const toggleButton = document.getElementById("toggle-password");
 
 toggleButton.addEventListener("click", () => {
   if (passwordInput.type === "password") {
-    passwordInput.type = "text";        
+    passwordInput.type = "text";
     toggleButton.textContent = "Hide";
   } else {
-    passwordInput.type = "password";    
+    passwordInput.type = "password";
     toggleButton.textContent = "Show";
   }
 });
