@@ -1,0 +1,113 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #1a1a1a;
+}
+
+/* Header */
+.logo-only {
+  text-align: center;
+  padding: 50px 0 0;
+}
+
+.logo {
+  font-size: 40px;
+  font-weight: 900;
+}
+
+.login-page {
+  display: flex;
+  justify-content: center;
+  margin-top: 0;
+}
+
+/* Card */
+.card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+/* Login */
+.login-page {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.login-card {
+  width: 400px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-card h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+label {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+input {
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.btn-primary {
+  height: 48px;
+  background: #222;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 14px;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.error {
+  color: #c62828;
+  font-size: 13px;
+  margin-top: 16px;
+  min-height: 16px;
+}
+
+.password-container {
+  position: relative;
+}
+
+.password-container input {
+  width: 100%;
+  padding-right: 70px;   
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
