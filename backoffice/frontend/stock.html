@@ -17,7 +17,6 @@
 
   <main class="page">
     <h2 class="page-title">Branch Stock</h2>
-    <p class="page-subtitle">Products currently in stock for your branch</p>
 
     <div class="card table-card">
       <div class="table-toolbar">
@@ -46,6 +45,27 @@
       </table>
     </div>
   </main>
+
+  <div class="modal-overlay" id="modal">
+    <div class="card modal">
+      <h3 id="modal-title">Add stock</h3>
+
+      <label>Product</label>
+      <p class="modal-product" id="modal-product"></p>
+
+      <label for="modal-qty">Quantity</label>
+      <input id="modal-qty" type="number" min="1" placeholder="e.g. 5">
+
+      <p class="error" id="modal-error"></p>
+
+      <div class="modal-buttons">
+        <button class="btn-outline" id="modal-cancel">Cancel</button>
+        <button class="btn-primary btn-small" id="modal-confirm">Add stock</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
 
   <script src="stock.js"></script>
 </body>

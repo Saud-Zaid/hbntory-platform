@@ -149,12 +149,6 @@ input {
 
 .page-title {
   font-size: 28px;
-}
-
-.page-subtitle {
-  color: #666;
-  font-size: 14px;
-  margin-top: 4px;
   margin-bottom: 30px;
 }
 
@@ -222,8 +216,97 @@ td {
   margin-left: 8px;
 }
 
-.table-note {
-  font-size: 12px;
-  color: #888;
-  margin-top: 30px;
+/* ===== Pop-up (modal) ===== */
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal {
+  width: 420px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal h3 {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.modal-product {
+  height: 44px;
+  line-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #f7f7f7;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.modal .error {
+  margin-top: 0;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* ===== Toast (small message top right) ===== */
+
+.toast {
+  position: fixed;
+  top: 90px;
+  right: 40px;
+  background: #222;
+  color: #fff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  display: none;
+}
+
+.toast.show {
+  display: block;
+}
+
+/* ===== Admin page ===== */
+
+.push-right {
+  margin-left: auto;
+}
+
+.modal select {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+  margin-bottom: 20px;
+}
+
+.modal input:disabled {
+  background: #f7f7f7;
+  color: #666;
+}
+
+.modal-text {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 20px;
 }

@@ -32,7 +32,6 @@ form.addEventListener("submit", async (event) => {
     localStorage.setItem("role", data.role);
     localStorage.setItem("branch", data.branch_name);
 
-    // Admin → admin page, employee → stock page
     if (data.role === "admin") {
       window.location.href = "admin.html";
     } else {

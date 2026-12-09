@@ -1,12 +1,10 @@
 const API_URL = "http://localhost:8000";
 
-// The token saved by the login page. No token = not logged in.
 const token = localStorage.getItem("token");
 if (!token) {
   window.location.href = "login.html";
 }
 
-// Show who is logged in
 const username = localStorage.getItem("username");
 const branch = localStorage.getItem("branch");
 document.getElementById("user-info").textContent =
