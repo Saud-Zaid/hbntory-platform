@@ -1,4 +1,4 @@
-from schemas import CreateUserRequest, UpdateUser
+from schemas import CreateUserRequest, UpdateUser,StockChangeRequest
 from fastapi import FastAPI, HTTPException, APIRouter,Depends
 from models import User, Branch, Stock
 from auth import require_admin, require_user
@@ -95,13 +95,95 @@ def list_stock(employee: User = Depends(require_user)):
         products = product_info.json()["results"]
         product_names = {}
         for product in products:
-            product_names[product["id"]] = product["name"]
+            product_names[product["id"]] = {
+                "name":product["name"],
+                "price": product["unit_price"],
+            }
         stock_response = []
         for stock in stocks:
+            details = product_names.get(stock.product_id, {})
             stock_response.append({
                 "product_id": stock.product_id,
                 "product_name": product_names.get(stock.product_id),
                 "quantity": stock.quantity
+                "price": details.get("price"),
             })
         return stock_response
+@router.post("/stock/add")
+def add_stock(
+    stock_data: StockChangeRequest,
+    employee: User = Depends(require_user),
+):
+    branch_id = employee.branch_id
+    product_id = stock_data.product_id
+    quantity_to_add = stock_data.quantity
 
+    with Session(engine) as session:
+        statement = select(Stock).where(
+            Stock.branch_id == branch_id,
+            Stock.product_id == product_id,
+        )
+        stock = session.scalars(statement).one_or_none()
+
+        if stock is None:
+            try:
+                product_response = requests.get(
+                    f"http://localhost:5001/api/v1/products/{product_id}",
+                    timeout=5,
+                )
+                if product_response.status_code == 404:
+                    raise HTTPException(
+                        status_code=404,
+                        detail="Product not found",
+                    )
+                product_response.raise_for_status()
+            except requests.RequestException as exc:
+                raise HTTPException(
+                    status_code=502,
+                    detail="Could not verify product with the Product API",
+                ) from exc
+
+            stock = Stock(
+                branch_id=branch_id,
+                product_id=product_id,
+                quantity=quantity_to_add,
+            )
+            session.add(stock)
+        else:
+            stock.quantity += quantity_to_add
+
+        new_quantity = stock.quantity
+        session.commit()
+
+    return {"product_id": product_id, "quantity": new_quantity}
+
+@router.post("/stock/remove")
+def remove_stock(stock_data: StockChangeRequest, employee: User = Depends(require_user)):
+    branch_id = employee.branch_id
+    product_id = stock_data.product_id
+    with Session(engine) as session:
+        statement = select(Stock).where(
+            Stock.branch_id == branch_id,
+            Stock.product_id == product_id,
+        )
+        stock = session.scalars(statement).one_or_none()
+        if stock is None or stock.quantity < stock_data.quantity:
+            raise HTTPException(status_code= 409, detail="Insufficient stock")
+        
+        stock.quantity -= stock_data.quantity
+        new_quantity -= stock.quantity
+        session.commit()
+    return{"Product_id": product_id, "quantity": new_quantity}
+
+@router.get("/branches")
+def list_branches(admin: User = Depends(require_admin)):
+    with Session(engine) as session:
+        statement = select(Branch)
+        branches = session.scalars(statement).all()
+        response = []
+        for branch in branches:
+            response.append({
+                "id": branch.id,
+                "name": branch.name,
+            })
+        return response
