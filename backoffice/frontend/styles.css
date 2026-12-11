@@ -243,17 +243,6 @@ td {
   margin-bottom: 20px;
 }
 
-.modal-product {
-  height: 44px;
-  line-height: 44px;
-  padding: 0 16px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  background: #f7f7f7;
-  font-size: 14px;
-  margin-bottom: 20px;
-}
-
 .modal .error {
   margin-top: 0;
 }

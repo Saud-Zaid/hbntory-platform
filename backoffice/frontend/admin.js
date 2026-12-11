@@ -130,7 +130,7 @@ const usernameInput = document.getElementById("user-username");
 const passwordInput = document.getElementById("user-password");
 const passwordLabel = document.getElementById("user-password-label");
 const userModalError = document.getElementById("user-modal-error");
-const userModalSave = document.getElementById("user-modal-save");
+const saveUserBtn = document.getElementById("save-user-btn");
 
 let editingUser = null;
 
@@ -144,7 +144,7 @@ function openCreateModal() {
   passwordInput.placeholder = "Password";
   passwordInput.value = "";
   branchSelect.value = "";
-  userModalSave.textContent = "Create";
+  saveUserBtn.textContent = "Create";
   userModalError.textContent = "";
 
   userModal.classList.add("open");
@@ -160,7 +160,7 @@ function openEditModal(user) {
   passwordInput.placeholder = "Leave empty to keep current password";
   passwordInput.value = "";
   branchSelect.value = user.branch_id;
-  userModalSave.textContent = "Save changes";
+  saveUserBtn.textContent = "Save changes";
   userModalError.textContent = "";
 
   userModal.classList.add("open");
@@ -168,7 +168,7 @@ function openEditModal(user) {
 
 document.getElementById("create-btn").addEventListener("click", openCreateModal);
 
-document.getElementById("user-modal-cancel").addEventListener("click", () => {
+document.getElementById("cancel-user-btn").addEventListener("click", () => {
   userModal.classList.remove("open");
 });
 
@@ -194,7 +194,7 @@ async function updateUser(id, changes) {
   });
 }
 
-userModalSave.addEventListener("click", async () => {
+saveUserBtn.addEventListener("click", async () => {
   const username = usernameInput.value.trim();
   const password = passwordInput.value;
   const branchId = Number(branchSelect.value);
@@ -208,7 +208,7 @@ userModalSave.addEventListener("click", async () => {
     return;
   }
 
-  userModalSave.disabled = true;
+  saveUserBtn.disabled = true;
 
   try {
     let response;
@@ -240,13 +240,13 @@ userModalSave.addEventListener("click", async () => {
     console.error(err);
     userModalError.textContent = "Cannot reach the server.";
   } finally {
-    userModalSave.disabled = false;
+    saveUserBtn.disabled = false;
   }
 });
 
 const deleteModal = document.getElementById("delete-modal");
 const deleteModalError = document.getElementById("delete-modal-error");
-const deleteConfirm = document.getElementById("delete-modal-confirm");
+const confirmDeleteBtn = document.getElementById("confirm-delete-btn");
 
 let deletingUser = null;
 
@@ -258,12 +258,12 @@ function openDeleteModal(user) {
   deleteModal.classList.add("open");
 }
 
-document.getElementById("delete-modal-cancel").addEventListener("click", () => {
+document.getElementById("cancel-delete-btn").addEventListener("click", () => {
   deleteModal.classList.remove("open");
 });
 
-deleteConfirm.addEventListener("click", async () => {
-  deleteConfirm.disabled = true;
+confirmDeleteBtn.addEventListener("click", async () => {
+  confirmDeleteBtn.disabled = true;
 
   try {
     const response = await updateUser(deletingUser.id, { is_active: false });
@@ -281,7 +281,7 @@ deleteConfirm.addEventListener("click", async () => {
     console.error(err);
     deleteModalError.textContent = "Cannot reach the server.";
   } finally {
-    deleteConfirm.disabled = false;
+    confirmDeleteBtn.disabled = false;
   }
 });
 
