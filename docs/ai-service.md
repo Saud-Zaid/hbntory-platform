@@ -7,7 +7,7 @@
 Request body: `{"question": "<text>"}`
 Response body: `{"answer": "<text>"}`
 
-Transport is REST, as decided in `docs/decisions.md` (Decision 2). Each request is independent; no conversation history is kept.
+Transport is REST, as described in the [technical decisions](decisions.md). Each request is independent; no conversation history is kept.
 
 | Status | Meaning |
 |--------|---------|
@@ -24,11 +24,11 @@ Transport is REST, as decided in `docs/decisions.md` (Decision 2). Each request 
 | 3 | Products available in a branch | "What is available in the Jeddah branch?" | `get_branch_stock` |
 | 4 | Shopping list: which branch can satisfy it | "I want 3 of product 4 and 2 of product 37, which branch?" | `check_shopping_list` |
 
-Browsing and searching the catalog uses `list_products`.
+Browsing and searching the catalog uses `list_products`. The shopping-list tool reports branches that can fulfill the whole order and shortages at each branch.
 
 ## Out of scope
 
-Anything not about products or branch stock (for example the weather) gets a polite refusal, and no tool is called.
+The agent is instructed to decline questions outside the product and branch inventory scope.
 
 ## Grounding
 
@@ -39,7 +39,7 @@ Anything not about products or branch stock (for example the weather) gets a pol
 
 ## Stock access
 
-Stock is read through tools on the MCP server, connected to Postgres as the `mcp_reader` role. That role has `SELECT` only on `branches` and `stock`, so read-only is enforced by the database. See `docs/decisions.md` (Decision 4).
+Stock is read through tools on the MCP server, connected to Postgres as the `mcp_reader` role. That role has `SELECT` only on `branches` and `stock`, so read-only is enforced by the database. See [technical decisions](decisions.md).
 
 ## Manual test evidence
 

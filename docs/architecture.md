@@ -1,118 +1,33 @@
-# HBntory — System Architecture (Task 0)
+# System architecture
 
-> **Status:** Approved by Team (Ali Alhussaini, Saud Alhaqbani, Saud Alhammadi)  
-> **Target Delivery:** 2026-12-12  
-> **Scope:** Architecture & Planning only — no implementation code.
+HBntory has two workflows. The Backoffice manages employee accounts and branch stock. The public client sends standalone questions to a separate AI Query Service with read-only access to product and inventory data.
 
----
+~~~mermaid
+flowchart TD
+    BU["Backoffice browser"] -->|REST and JWT| BO["Backoffice API"]
+    PUB["Public browser"] -->|REST| AI["AI Query Service"]
+    AI -->|Streamable HTTP| MCP["Product and Stock MCP"]
+    AI -->|Model requests| GEM["Gemini"]
+    BO -->|Read and write| DB["PostgreSQL"]
+    BO -->|Read catalog| PA["External Product API"]
+    MCP -->|Read inventory| DB
+    MCP -->|Read catalog| PA
+~~~
 
-## 1. System Overview
+| Component | Runtime | Local port | Responsibility |
+| --- | --- | --- | --- |
+| Backoffice UI | Static host server | 8080 | Login, employee stock page, and admin account page |
+| Backoffice API | FastAPI on the host | 8000 | Authentication, role enforcement, and SQLAlchemy-backed writes |
+| PostgreSQL | Docker Compose | 5432 | Users, branches, and stock counts |
+| External Product API | Docker Compose | 5001 | Product catalog, including names and prices |
+| Product and Stock MCP | Docker Compose | 8001 | Read-only product and inventory tools |
+| AI Query Service | FastAPI in Docker Compose | 8002 | Processes each question with Gemini and MCP tools |
+| Public client | Static host server | 3000 | Collects questions and renders answers |
 
-**HBntory** is a multi-branch retail inventory management platform composed of two distinct operational areas:
+The host Backoffice reads the Product API at `localhost:5001` and reaches PostgreSQL at `127.0.0.1:5432`. On the Compose network, MCP reaches the Product API at `external-products-api:5000` and PostgreSQL at `db:5432`. The AI service connects to `product-mcp-server:8001/mcp`.
 
-1. **Internal Backoffice Area:** Authenticated web application for internal staff (`admin` and branch-assigned `common` users) to manage user accounts and branch-level product stock.
-2. **Public Client Query Area:** Unauthenticated web interface backed by an independent AI Query Service that answers natural-language questions about products and stock availability using live, grounded data.
+## Data ownership
 
----
+The Product API owns product details. The Backoffice database stores a product ID and quantity per branch. The Backoffice joins catalog details to inventory for display at request time. The MCP database role `mcp_reader` has read access to `branches` and `stock`. The AI service uses those tools for stock questions and the Product API tools for product questions.
 
-## 2. Initial Service Diagram
-
-```mermaid
-flowchart TB
-    subgraph Internal["Internal Users (Authenticated)"]
-        Admin["Admin User\n(User Management Only)"]
-        Staff["Common User\n(Single-Branch Stock Only)"]
-    end
-
-    subgraph Public["External Users (Anonymous)"]
-        Client["Public Customer"]
-    end
-
-    subgraph HBntory["HBntory Platform (Docker Compose Network)"]
-        BO_UI["Backoffice Web UI\n(HTML/CSS/JS)"]
-        BO_API["Backoffice Service\n(FastAPI REST + SQLAlchemy + Auth/RBAC)"]
-        DB[("Relational Database\n(Users, Branches, Stock)")]
-
-        CW["Client Web Interface\n(HTML/CSS/JS)"]
-        AI["AI Query Service\n(Independent FastAPI Backend + AI Agent)"]
-        MCP["Product & Stock MCP Server\n(Read-Only Tool Bridge)"]
-    end
-
-    subgraph External["Provided External Container"]
-        PAPI["External Product API\n(Docker — Read-Only)"]
-    end
-
-    Admin --> BO_UI
-    Staff --> BO_UI
-    BO_UI -- "HTTP / REST + Auth Token" --> BO_API
-    BO_API -- "SQLAlchemy ORM (Read/Write)" --> DB
-    BO_API -- "HTTP / REST (Read-Only)" --> PAPI
-
-    Client --> CW
-    CW -- "HTTP / REST (POST /query)" --> AI
-    AI -- "MCP Protocol (Streamable HTTP /mcp)" --> MCP
-    MCP -- "HTTP / REST (Read-Only)" --> PAPI
-    MCP -- "Controlled Read-Only Queries" --> DB
-```
-
----
-
-## 3. System Components & Responsibilities
-
-| # | Component | Owner (Proposed) | Core Responsibility |
-| :- | :--- | :--- | :--- |
-| 1 | **External Product API** | Provided (Docker) | Read-only single source of truth for product catalog data (list products, get product details). |
-| 2 | **Relational Database** | Ali Alhussaini | Persists local operational data only: `branches`, `users`, and `stock` quantities per `(branch_id, product_id)`. Enforces non-negative stock and soft-delete flags. |
-| 3 | **Backoffice Service (Backend)** | Ali Alhussaini | Authenticates internal users (rejects soft-deleted users), enforces backend RBAC (`admin` vs `common`), validates stock mutations, persists data via SQLAlchemy, and queries the External Product API for product display/validation. |
-| 4 | **Backoffice Web UI** | Saud Alhaqbani | Simple, functional internal interface for login, branch stock operations (`common`), and user administration (`admin`), consuming the Backoffice REST API. |
-| 5 | **Product MCP Server** | Saud Alhammadi | Exposes clean, schema-defined MCP tools for listing products and fetching product details from the External Product API (plus optional controlled read-only stock tools; see `docs/decisions.md`). Translates API errors (404, connection failures) into structured responses. |
-| 6 | **AI Query Service** | Saud Alhammadi | Independent backend service hosting the AI agent. Receives stateless natural-language questions, invokes MCP/stock tools, logs tool calls for debugging, and returns grounded answers without hallucinating missing data. |
-| 7 | **Client Web Interface** | Saud Alhaqbani | Simple public web page (no login) with a text input, submit button, loading indicator, answer display, and clear error states, communicating with the AI Query Service via REST. |
-
----
-
-## 4. Service Communication Flows
-
-1. **Backoffice UI ↔ Backoffice API:** HTTP/JSON REST requests carrying authentication credentials/tokens. All authorization checks (role + assigned branch) are enforced strictly on the backend.
-2. **Backoffice API ↔ Relational Database:** SQLAlchemy ORM over TCP (PostgreSQL) or local file (SQLite — *to be finalized in Kickoff; PostgreSQL recommended for multi-service Docker access*).
-3. **Backoffice API → External Product API:** Synchronous HTTP GET requests to list available products or validate/display product metadata when managing stock.
-4. **Client Web Interface ↔ AI Query Service:** Stateless HTTP REST (`POST /query`) returning JSON answers.
-5. **AI Query Service ↔ Product & Stock MCP Server:** MCP protocol over **Streamable HTTP (`/mcp`)** inside the Docker network so both services remain decoupled and independently testable.
-6. **Product & Stock MCP Server → External Product API:** HTTP GET requests with explicit timeouts and structured error handling for 404 and upstream downtime.
-7. **Product & Stock MCP Server → Relational Database:** Controlled **read-only** stock queries exposed as MCP tools (see `docs/decisions.md` Decision 4).
-
----
-
-## 5. Data Ownership Boundary (Local vs External)
-
-| Data Domain | Stored Locally (HBntory DB)? | Source of Truth | Notes |
-| :--- | :---: | :--- | :--- |
-| Users (`username`, `password_hash`, `role`, `branch_id`, `is_deleted`) | **Yes** | HBntory DB | Passwords stored hashed only (`bcrypt` / `Argon2`). Soft-deleted users never physically removed. |
-| Branches (`id`, `name`, `location`) | **Yes** | HBntory DB | Seeded with at least 2 branches. |
-| Stock (`branch_id`, `product_id`, `quantity`) | **Yes** | HBntory DB | `quantity >= 0` enforced. Stores **only** external `product_id`. |
-| Product Names, Descriptions, Prices, Images, Metadata | **No (Strictly Forbidden)** | External Product API | Always fetched dynamically from the External Product API (directly in Backoffice, via MCP in AI Service). |
-
----
-
-## 6. How the AI Agent Accesses Product & Stock Data
-
-1. **Product Information:** Obtained exclusively through the **Product MCP Server** tools (`list_products`, `get_product_details`).
-2. **Stock Information:** Obtained through controlled **read-only stock query tools** (checking stock of a product across branches, listing products in stock for a branch, and evaluating a multi-item shopping list against branch stock).
-3. **Grounding & Safety Rule:** The agent's system prompt restricts answers strictly to tool outputs. If a product is unknown, stock is unavailable, or an upstream service fails, the agent explicitly states that the information is unavailable instead of guessing. Every tool call is logged for observability.
-
----
-
-## 7. Agreed Repository Structure
-
-We adopt the suggested repository layout for clear service separation:
-
-```text
-hbntory-platform/
-├── backoffice/           # Backoffice FastAPI REST backend + SQLAlchemy models + Seed + Backoffice HTML/CSS/JS UI
-├── ai_service/           # Independent AI Query Service (FastAPI + AI Agent + MCP Client)
-├── product_mcp_server/   # MCP server over Streamable HTTP (/mcp) bridging External Product API + read-only stock tools
-├── client_web/           # Public Client Web Interface (HTML/CSS/JS — style finalized in Task 6)
-├── docs/                 # Architecture, decision records, MVP, and test evidence
-├── docker-compose.yml    # Orchestrates all services + DB + External Product API
-└── README.md             # Setup, run instructions, decisions, and limitations
-```
+See [local setup](../README.md#local-setup), [API contracts](contracts.md), and [decisions](decisions.md).
