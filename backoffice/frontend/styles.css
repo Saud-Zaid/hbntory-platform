@@ -1,0 +1,301 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #1a1a1a;
+}
+
+/* ===== Shared ===== */
+
+.card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+label {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+input {
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.btn-primary {
+  height: 48px;
+  background: #222;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 14px;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.btn-outline {
+  background: #fff;
+  border: 1px solid #222;
+  border-radius: 6px;
+  color: #222;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 16px;
+}
+
+.btn-small {
+  height: auto;
+  margin-top: 0;
+  padding: 8px 18px;
+  font-size: 14px;
+}
+
+/* ===== Login page ===== */
+
+.logo-only {
+  text-align: center;
+  padding: 50px 0 0;
+}
+
+.logo {
+  font-size: 40px;
+  font-weight: 900;
+}
+
+.login-page {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.login-card {
+  width: 400px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-card h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.error {
+  color: #c62828;
+  font-size: 13px;
+  margin-top: 16px;
+  min-height: 16px;
+}
+
+.password-container {
+  position: relative;
+}
+
+.password-container input {
+  width: 100%;
+  padding-right: 70px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===== Pages after login (header bar) ===== */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  padding: 16px 40px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+  color: #555;
+}
+
+.page {
+  padding: 40px;
+}
+
+.page-title {
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+/* ===== Table card (stock, admin) ===== */
+
+.table-card {
+  padding: 24px;
+}
+
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.table-toolbar input {
+  width: 400px;
+  margin-bottom: 0;
+}
+
+#sort {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  background: #ebebeb;
+  text-align: left;
+  font-size: 13px;
+  color: #444;
+  padding: 14px 20px;
+}
+
+td {
+  padding: 12px 20px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.qty {
+  font-weight: 700;
+}
+
+.qty-zero {
+  color: #999;
+  font-weight: 700;
+}
+
+.actions-col {
+  text-align: right;
+}
+
+.actions-col button {
+  margin-left: 8px;
+}
+
+/* ===== Pop-up (modal) ===== */
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal {
+  width: 420px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal h3 {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.modal .error {
+  margin-top: 0;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* ===== Toast (small message top right) ===== */
+
+.toast {
+  position: fixed;
+  top: 90px;
+  right: 40px;
+  background: #222;
+  color: #fff;
+  padding: 14px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  display: none;
+}
+
+.toast.show {
+  display: block;
+}
+
+/* ===== Admin page ===== */
+
+.push-right {
+  margin-left: auto;
+}
+
+.modal select {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+  margin-bottom: 20px;
+}
+
+.modal input:disabled {
+  background: #f7f7f7;
+  color: #666;
+}
+
+.modal-text {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 20px;
+}

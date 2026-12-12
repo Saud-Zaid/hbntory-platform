@@ -1,0 +1,23 @@
+erDiagram
+    branches o|--o{ users : "has employees"
+    branches ||--o{ stock : "holds stock"
+
+    branches {
+        integer id PK
+        varchar name "NOT NULL"
+    }
+
+    users {
+        integer id PK
+        varchar username UK "NOT NULL"
+        varchar password_hash "NOT NULL"
+        varchar role "admin or employee"
+        boolean is_active "Supports soft deletion"
+        integer branch_id FK "Required for employees, NULL for admin"
+    }
+
+    stock {
+        integer branch_id PK, FK "References branches.id"
+        integer product_id PK "External Product API ID"
+        integer quantity "NOT NULL, CHECK quantity >= 0"
+    }
