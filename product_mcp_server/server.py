@@ -87,7 +87,20 @@ async def list_products(query: str | None = None, category: str | None = None, l
     data = await call_product_api("/api/v1/products", params)
     if "error" in data:
         return data
-    return {"count": data["count"], "products": [summarize(p) for p in data["results"]]}
+
+    products = [summarize(p) for p in data["results"]]
+    result = {
+        "total_matching": data["count"],
+        "returned": len(products),
+        "products": products,
+    }
+    if len(products) < data["count"]:
+        result["note"] = (
+            "Only part of the catalog is shown. "
+            "Narrow with query or category, or raise limit."
+        )
+    return result
+
 
 
 @mcp.tool()
