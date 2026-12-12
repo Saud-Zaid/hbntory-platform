@@ -195,7 +195,7 @@ async function updateUser(id, changes) {
 }
 
 saveUserBtn.addEventListener("click", async () => {
-  const username = usernameInput.value.trim();
+  const username = usernameInput.value.trim().toLowerCase();
   const password = passwordInput.value;
   const branchId = Number(branchSelect.value);
 

@@ -11,7 +11,7 @@ form.addEventListener("submit", async (event) => {
   errorText.textContent = "";
   button.disabled = true;
 
-  const username = document.getElementById("username").value;
+  const username = document.getElementById("username").value.trim().toLowerCase() ;
   const password = passwordInput.value;
 
   try {
