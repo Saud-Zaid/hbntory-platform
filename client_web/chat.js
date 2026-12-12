@@ -8,17 +8,7 @@ const messages = document.getElementById("messages");
 function addMessage(text, type) {
   const bubble = document.createElement("div");
   bubble.className = "message message-" + type;
-
-  const parts = text.split("**");
-  for (let i = 0; i < parts.length; i++) {
-    if (i % 2 === 1) {
-      const bold = document.createElement("b");
-      bold.textContent = parts[i];
-      bubble.appendChild(bold);
-    } else {
-      bubble.appendChild(document.createTextNode(parts[i]));
-    }
-  }
+  bubble.textContent = text.replaceAll("**", "");
 
   messages.appendChild(bubble);
   window.scrollTo(0, document.body.scrollHeight);
