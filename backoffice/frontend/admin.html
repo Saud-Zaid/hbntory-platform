@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HBntory - Employees</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="logo">HBntory</h1>
+    <div class="topbar-right">
+      <span id="user-info"></span>
+      <button class="btn-outline" id="logout-btn">Log out</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <h2 class="page-title">Employees</h2>
+
+    <div class="card table-card">
+      <div class="table-toolbar">
+        <input id="search" type="text" placeholder="Search by username...">
+        <button class="btn-primary btn-small push-right" id="create-btn">+ Create employee</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Branch</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="users-table"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="user-modal">
+    <div class="card modal">
+      <h3 id="user-modal-title">Create employee</h3>
+
+      <label for="user-username">Username</label>
+      <input id="user-username" type="text" placeholder="e.g. saud">
+
+      <label for="user-password" id="user-password-label">Password</label>
+      <input id="user-password" type="password" placeholder="Password">
+
+      <label for="user-branch">Branch</label>
+      <select id="user-branch"></select>
+
+      <p class="error" id="user-modal-error"></p>
+
+      <div class="modal-buttons">
+        <button class="btn-outline" id="cancel-user-btn">Cancel</button>
+        <button class="btn-primary btn-small" id="save-user-btn">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="delete-modal">
+    <div class="card modal">
+      <h3 id="delete-modal-title">Delete employee?</h3>
+      <p class="modal-text">They will be removed from the list and can no longer log in.</p>
+
+      <p class="error" id="delete-modal-error"></p>
+
+      <div class="modal-buttons">
+        <button class="btn-outline" id="cancel-delete-btn">Cancel</button>
+        <button class="btn-primary btn-small" id="confirm-delete-btn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

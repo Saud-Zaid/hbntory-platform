@@ -1,0 +1,4 @@
+fastapi
+uvicorn[standard]
+google-genai
+mcp>=2.3,<3
