@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HBntory - Branch Stock</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="logo">HBntory</h1>
+    <div class="topbar-right">
+      <span id="user-info"></span>
+      <button class="btn-outline" id="logout-btn">Log out</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <h2 class="page-title">Branch Stock</h2>
+
+    <div class="card table-card">
+      <div class="table-toolbar">
+        <input id="search" type="text" placeholder="Search by product name...">
+
+        <select id="sort">
+          <option value="">Sort by...</option>
+          <option value="qty-high">Quantity: high to low</option>
+          <option value="qty-low">Quantity: low to high</option>
+          <option value="price-high">Price: high to low</option>
+          <option value="price-low">Price: low to high</option>
+        </select>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Product ID</th>
+            <th>Product name</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="stock-table"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="stock-modal">
+    <div class="card modal">
+      <h3 id="stock-modal-title">Add stock</h3>
+
+      <label for="stock-modal-product">Product</label>
+      <input id="stock-modal-product" type="text" disabled>
+
+      <label for="stock-modal-qty">Quantity</label>
+      <input id="stock-modal-qty" type="number" min="1" placeholder="e.g. 5">
+
+      <p class="error" id="stock-modal-error"></p>
+
+      <div class="modal-buttons">
+        <button class="btn-outline" id="cancel-stock-btn">Cancel</button>
+        <button class="btn-primary btn-small" id="save-stock-btn">Add stock</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="stock.js"></script>
+</body>
+</html>
