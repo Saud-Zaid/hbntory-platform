@@ -35,9 +35,12 @@ def login(credentials: LoginRequest):
             "exp": datetime.now(timezone.utc) + timedelta(minutes=30)
         }
         access_token = jwt.encode(payload, jwt_secret_key, algorithm="HS256")
+        branch_name = user.branch.name if user.branch else None
     return {
         "access_token": access_token,
         "token_type": "bearer",
+        "role": user.role,
+        "branch_name": branch_name,
     }
 def get_current_user(auth=Depends(bearer_scheme)):
     token = auth.credentials

@@ -104,8 +104,8 @@ def list_stock(employee: User = Depends(require_user)):
             details = product_names.get(stock.product_id, {})
             stock_response.append({
                 "product_id": stock.product_id,
-                "product_name": product_names.get(stock.product_id),
-                "quantity": stock.quantity
+                "product_name": details.get("name"),
+                "quantity": stock.quantity,
                 "price": details.get("price"),
             })
         return stock_response
@@ -171,9 +171,9 @@ def remove_stock(stock_data: StockChangeRequest, employee: User = Depends(requir
             raise HTTPException(status_code= 409, detail="Insufficient stock")
         
         stock.quantity -= stock_data.quantity
-        new_quantity -= stock.quantity
+        new_quantity = stock.quantity
         session.commit()
-    return{"Product_id": product_id, "quantity": new_quantity}
+    return {"product_id": product_id, "quantity": new_quantity}
 
 @router.get("/branches")
 def list_branches(admin: User = Depends(require_admin)):
