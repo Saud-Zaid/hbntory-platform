@@ -3,6 +3,7 @@
 Tested with MCP Inspector CLI against `http://localhost:8001/mcp`, all services running with `docker compose up`.
 
 | # | Call | Input | Result | Expected |
+| 6 | `list_products` | `{"query":"monitor"}` | `total_matching: 2`, `returned: 2`, no `note` (without a query: 39 total, 20 returned, `note` present) | ✔ |
 |---|------|-------|--------|----------|
 | 1 | `tools/list` | — | 5 tools with name, description and input schema | ✔ |
 | 2 | `get_product_details` | `"HB-XXX-0000"` | `{"error": "not_found", ...}`, `isError: false` | ✔ |
